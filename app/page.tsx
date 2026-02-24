@@ -156,6 +156,8 @@ export default function Home() {
               { img: "/images/gallery/10.jpg", alt: "Constituency Visit" },
               { img: "/images/gallery/11.jpg", alt: "Public Address" },
               { img: "/images/gallery/12.jpg", alt: "Development Work" },
+              { img: "/images/gallery/13.jpg", alt: "Inauguration Event" },
+              { img: "/images/gallery/14.jpg", alt: "Constituency Inspection" },
             ].map((photo, i) => (
               <Link
                 key={i}
@@ -179,7 +181,7 @@ export default function Home() {
           {/* Category Links Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
             {[
-              { title: "Photo Gallery", count: "15+ Photos", href: "/media", color: "from-saffron to-orange-600" },
+              { title: "Photo Gallery", count: "16+ Photos", href: "/media", color: "from-saffron to-orange-600" },
               { title: "Videos", count: "Speeches & Events", href: "/media", color: "from-red-600 to-red-500" },
               { title: "In Parliament", count: "Sessions & Debates", href: "/achievements", color: "from-blue-700 to-blue-500" },
               { title: "Constituency", count: "Shimoga Development", href: "/constituency", color: "from-green-700 to-green-500" },

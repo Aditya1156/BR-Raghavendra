@@ -216,9 +216,7 @@ export default function AboutPage() {
       <section className="bg-gray-50">
         <div className="container-custom section-padding">
           <SectionTitle title="Political Journey" subtitle="A timeline of service and leadership" />
-          {/* Center line for desktop */}
-          <div className="relative">
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-saffron/20 -translate-x-1/2" />
+          <div className="max-w-2xl mx-auto mt-10">
             {politicalTimeline.map((entry, i) => (
               <TimelineItem
                 key={entry.year}
@@ -226,6 +224,7 @@ export default function AboutPage() {
                 title={entry.title}
                 description={entry.description}
                 index={i}
+                total={politicalTimeline.length}
               />
             ))}
           </div>

@@ -3,61 +3,61 @@ interface TimelineItemProps {
   title: string;
   description: string;
   index: number;
+  total: number;
 }
 
-export default function TimelineItem({ year, title, description, index }: TimelineItemProps) {
-  const isLeft = index % 2 === 0;
+export default function TimelineItem({ year, title, description, index, total }: TimelineItemProps) {
+  const isLast = index === total - 1;
 
   return (
-    <div className="relative flex items-center mb-8 last:mb-0">
-      {/* Desktop: alternating layout */}
-      <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 w-full items-center">
-        {/* Left content */}
-        <div className={`${isLeft ? "" : "order-3"}`}>
-          {isLeft && (
-            <div className="bg-white rounded-lg shadow-lg p-6 ml-auto max-w-md border-l-4 border-saffron">
-              <span className="inline-block bg-saffron text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-                {year}
-              </span>
-              <h3 className="font-heading font-bold text-gray-900 tracking-tight">{title}</h3>
-              <p className="text-xs text-gray-400 mt-2 leading-relaxed">{description}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Center dot */}
-        <div className="flex flex-col items-center order-2">
-          <div className="w-4 h-4 bg-saffron rounded-full border-4 border-saffron-100 z-10" />
-        </div>
-
-        {/* Right content */}
-        <div className={`${isLeft ? "order-3" : ""}`}>
-          {!isLeft && (
-            <div className="bg-white rounded-lg shadow-lg p-6 mr-auto max-w-md border-l-4 border-saffron">
-              <span className="inline-block bg-saffron text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-                {year}
-              </span>
-              <h3 className="font-heading font-bold text-gray-900 tracking-tight">{title}</h3>
-              <p className="text-xs text-gray-400 mt-2 leading-relaxed">{description}</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Mobile: single column */}
-      <div className="md:hidden flex gap-4 w-full">
-        <div className="flex flex-col items-center">
-          <div className="w-3 h-3 bg-saffron rounded-full flex-shrink-0 mt-2" />
-          <div className="w-0.5 bg-saffron/30 flex-1" />
-        </div>
-        <div className="bg-white rounded-lg shadow-lg p-5 flex-1 border-l-4 border-saffron mb-2">
-          <span className="inline-block bg-saffron text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+    <>
+      {/* Desktop */}
+      <div className="hidden md:grid md:grid-cols-[120px_auto_1fr] gap-0 group">
+        {/* Year */}
+        <div className="text-right pr-8 pt-0.5">
+          <span className="text-sm font-heading font-bold text-gray-900 tracking-tight">
             {year}
           </span>
-          <h3 className="font-heading font-bold text-sm text-gray-900 tracking-tight">{title}</h3>
-          <p className="text-xs text-gray-400 mt-1 leading-relaxed">{description}</p>
+        </div>
+
+        {/* Dot + Line */}
+        <div className="flex flex-col items-center">
+          <div className="w-2.5 h-2.5 rounded-full bg-saffron mt-1.5 flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
+          {!isLast && <div className="w-px bg-gray-200 flex-1" />}
+        </div>
+
+        {/* Content */}
+        <div className={`pl-8 ${isLast ? "pb-0" : "pb-10"}`}>
+          <h3 className="font-heading font-semibold text-gray-900 text-sm tracking-tight leading-snug">
+            {title}
+          </h3>
+          <p className="text-xs text-gray-400 mt-1.5 leading-relaxed max-w-lg">
+            {description}
+          </p>
         </div>
       </div>
-    </div>
+
+      {/* Mobile */}
+      <div className="md:hidden flex gap-4">
+        {/* Dot + Line */}
+        <div className="flex flex-col items-center">
+          <div className="w-2 h-2 rounded-full bg-saffron mt-2 flex-shrink-0" />
+          {!isLast && <div className="w-px bg-gray-200 flex-1" />}
+        </div>
+
+        {/* Content */}
+        <div className={`${isLast ? "pb-0" : "pb-8"}`}>
+          <span className="text-[11px] font-bold text-saffron tracking-wide">
+            {year}
+          </span>
+          <h3 className="font-heading font-semibold text-gray-900 text-sm tracking-tight leading-snug mt-0.5">
+            {title}
+          </h3>
+          <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+            {description}
+          </p>
+        </div>
+      </div>
+    </>
   );
 }

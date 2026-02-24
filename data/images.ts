@@ -21,13 +21,21 @@ export const img = {
   // Constituency
   shimogaLandscape: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=800&fit=crop", // Lush green landscape
 
-  // Gallery
-  gallery1: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=800&fit=crop",  // Government building
-  gallery2: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=800&h=800&fit=crop",  // Indian street
-  gallery3: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=800&fit=crop",  // Event/conference
-  gallery4: "https://images.unsplash.com/photo-1559223607-a43c990c692c?w=800&h=800&fit=crop",    // Public gathering
-  gallery5: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=800&fit=crop",  // Youth/students
-  gallery6: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&h=800&fit=crop",  // Meeting room
-  gallery7: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&h=800&fit=crop",  // Cultural event
-  gallery8: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=800&fit=crop",  // Medical/health
+  // Gallery (actual photos)
+  gallery1: "/images/gallery/1.webp",
+  gallery2: "/images/gallery/2.jpg",
+  gallery3: "/images/gallery/3.jpg",
+  gallery4: "/images/gallery/4.jpg",
+  gallery5: "/images/gallery/5.jpg",
+  gallery6: "/images/gallery/6.jpg",
+  gallery7: "/images/gallery/7.jpg",
+  gallery8: "/images/gallery/8.jpg",
+  gallery9: "/images/gallery/9.jpg",
+  gallery10: "/images/gallery/10.jpg",
+  gallery11: "/images/gallery/11.jpg",
+  gallery12: "/images/gallery/12.jpg",
+  gallery13: "/images/gallery/13.jpg",
+  gallery14: "/images/gallery/14.jpg",
+  gallery15: "/images/gallery/15.jpg",
+  gallery16: "/images/gallery/16.jpg",
 };
