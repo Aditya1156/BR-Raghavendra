@@ -15,9 +15,10 @@ const heroSlides = [
 ];
 
 export default function Hero() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
-    Autoplay({ delay: 4000, stopOnInteraction: false }),
-  ]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, duration: 40 },
+    [Autoplay({ delay: 4000, stopOnInteraction: false })],
+  );
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const onSelect = useCallback(() => {
@@ -34,7 +35,7 @@ export default function Hero() {
   return (
     <section className="relative">
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
+        <div className="flex will-change-transform">
           {heroSlides.map((image, i) => (
             <div key={i} className="flex-[0_0_100%] min-w-0 relative">
               <div className="relative w-full bg-gray-900">
@@ -56,7 +57,7 @@ export default function Hero() {
           <button
             key={i}
             onClick={() => emblaApi?.scrollTo(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`h-2 rounded-full transition-all duration-500 ${
               i === selectedIndex ? "bg-saffron w-8" : "bg-white/50 w-4"
             }`}
             aria-label={`Go to slide ${i + 1}`}

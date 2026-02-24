@@ -50,8 +50,13 @@ export default function Navbar() {
               className="w-9 h-9 object-contain"
             />
             <div>
-              <div className="font-heading font-bold text-sm text-gray-900 leading-tight tracking-normal">
-                B. Y. Raghavendra
+              <div className="flex items-center gap-2">
+                <span className="font-heading font-bold text-sm text-gray-900 leading-tight tracking-normal">
+                  B. Y. Raghavendra
+                </span>
+                <span className="bg-saffron text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm hidden sm:inline-block">
+                  MP Shivamogga
+                </span>
               </div>
               <div className="text-[10px] text-gray-400 hidden sm:block uppercase tracking-widest font-medium">
                 Member of Parliament

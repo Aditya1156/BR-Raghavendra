@@ -330,6 +330,10 @@ export default function SocialFeed() {
   const instagramPosts = getInstagramPosts();
   const igFollowers = getInstagramStats();
   const igPostsCount = getInstagramPostsCount();
+  const igFetchDate = instagramData.fetchedAt
+    ? new Date(instagramData.fetchedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+    : null;
+  const hasInstagramApiData = instagramData.posts && instagramData.posts.length > 0;
 
   return (
     <section className="bg-gray-950 relative overflow-hidden">
@@ -472,7 +476,12 @@ export default function SocialFeed() {
                     <svg className="w-3.5 h-3.5 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
                   )}
                 </div>
-                <p className="text-[10px] text-gray-500">{igPostsCount} posts &middot; {igFollowers} followers</p>
+                <p className="text-[10px] text-gray-500">
+                  {igPostsCount} posts &middot; {igFollowers} followers
+                  {hasInstagramApiData && igFetchDate && (
+                    <span className="ml-1 text-green-500">&middot; Updated {igFetchDate}</span>
+                  )}
+                </p>
               </div>
             </div>
             <a

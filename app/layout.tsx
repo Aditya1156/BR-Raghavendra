@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import Preloader from "@/components/Preloader";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,6 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://byraghavendra.in"),
   title: {
     template: "%s | Shri B. Y. Raghavendra - MP Shimoga",
     default: "Shri B. Y. Raghavendra - Member of Parliament, Shimoga",
@@ -29,10 +31,43 @@ export const metadata: Metadata = {
     "B Y Raghavendra",
     "BJP",
     "Shimoga",
+    "Shivamogga",
     "Member of Parliament",
     "Karnataka",
     "Lok Sabha",
+    "MP Shimoga",
   ],
+  authors: [{ name: "B. Y. Raghavendra" }],
+  icons: {
+    icon: "/images/small-1-768x878-Photoroom.png",
+    apple: "/images/small-1-768x878-Photoroom.png",
+  },
+  openGraph: {
+    title: "Shri B. Y. Raghavendra - Member of Parliament, Shimoga",
+    description:
+      "Official portfolio of Shri B. Y. Raghavendra, four-time MP from Shimoga. Dedicated to development, infrastructure, and welfare of Shimoga constituency.",
+    url: "https://byraghavendra.in",
+    siteName: "B. Y. Raghavendra - MP Shimoga",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 768,
+        height: 878,
+        alt: "Shri B. Y. Raghavendra - MP Shimoga",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shri B. Y. Raghavendra - MP Shimoga",
+    description:
+      "Official portfolio of Shri B. Y. Raghavendra, Member of Parliament from Shimoga, Karnataka.",
+    images: ["/images/og-image.png"],
+    creator: "@BYRBJP",
+  },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -45,8 +80,10 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://www.youtube.com" />
         <link rel="preconnect" href="https://img.youtube.com" />
+        <meta name="theme-color" content="#FF8000" />
       </head>
       <body>
+        <Preloader />
         <Navbar />
         <main>{children}</main>
         <Footer />

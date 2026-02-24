@@ -1,0 +1,17 @@
+{
+  "name": "Shri B. Y. Raghavendra - MP Shimoga",
+  "short_name": "BY Raghavendra",
+  "description": "Official portfolio of Shri B. Y. Raghavendra, Member of Parliament from Shimoga, Karnataka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF8000",
+  "icons": [
+    {
+      "src": "/images/small-1-768x878-Photoroom.png",
+      "sizes": "768x878",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

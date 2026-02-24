@@ -1,4 +1,4 @@
-// Stock images from Unsplash — replace with actual photos of B.Y. Raghavendra
+// Centralized image paths for B.Y. Raghavendra portfolio
 export const img = {
   // Hero slides (panoramic banners)
   hero1: "/images/hero/hero-1.png",
@@ -9,17 +9,16 @@ export const img = {
   hero6: "/images/hero/hero-6.png",
 
   // Profile
-  profileFormal: "/images/logo.jpg",  // Actual photo of B. Y. Raghavendra
-  profileSpeaking: "/images/logo.jpg",
+  profileFormal: "/images/logo.jpg",
 
-  // Achievements
-  railway: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&h=600&fit=crop",      // Railway
-  healthcare: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&h=600&fit=crop",   // Hospital
-  education: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop",    // Graduation
-  infrastructure: "https://images.unsplash.com/photo-1545127398-14699f92334b?w=800&h=600&fit=crop",  // Highway
+  // Achievements (using actual gallery photos)
+  railway: "/images/gallery/3.jpg",
+  healthcare: "/images/gallery/5.jpg",
+  education: "/images/gallery/9.jpg",
+  infrastructure: "/images/gallery/4.jpg",
 
   // Constituency
-  shimogaLandscape: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=800&fit=crop", // Lush green landscape
+  shimogaLandscape: "/images/gallery/7.jpg",
 
   // Gallery (actual photos)
   gallery1: "/images/gallery/1.webp",

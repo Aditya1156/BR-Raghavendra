@@ -15,7 +15,7 @@ export default function Footer() {
                 <img
                   src="/images/BJP-Logo-SVG_001.svg"
                   alt="BJP"
-                  className="w-9 h-9 object-contain brightness-0 invert"
+                  className="w-9 h-9 object-contain"
                 />
                 <div>
                   <h3 className="text-white font-heading font-bold text-sm tracking-normal">

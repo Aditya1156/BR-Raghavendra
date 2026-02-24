@@ -2,10 +2,12 @@
 
 import { useForm, ValidationError } from "@formspree/react";
 
-export default function ContactForm() {
-  const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
 
-  if (!formspreeId) {
+export default function ContactForm() {
+  const [state, handleSubmit] = useForm(FORMSPREE_ID);
+
+  if (!FORMSPREE_ID) {
     return (
       <div className="bg-red-50 rounded-lg p-8 text-center">
         <p className="text-red-600 font-medium">
@@ -14,8 +16,6 @@ export default function ContactForm() {
       </div>
     );
   }
-
-  const [state, handleSubmit] = useForm(formspreeId);
 
   if (state.succeeded) {
     return (
