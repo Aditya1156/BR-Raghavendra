@@ -97,7 +97,7 @@ export default function Footer() {
             <p className="text-xs text-gray-600">
               {t('footer.designedBy')}{" "}
               <a
-                href="https://thenexturl.in"
+                href="https://thenexturl.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-500 hover:text-blue-400 transition-colors font-medium"
