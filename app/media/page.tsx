@@ -1,18 +1,12 @@
-export const dynamic = "force-static";
+"use client";
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import PhotoGallery from "@/components/PhotoGallery";
 import VideoEmbed from "@/components/VideoEmbed";
 import SocialFeed from "@/components/SocialFeed";
 import { img } from "@/data/images";
-
-export const metadata: Metadata = {
-  title: "Media",
-  description:
-    "Photo gallery, videos, and press coverage of Shri B. Y. Raghavendra, MP Shimoga. Watch speeches, constituency visits, and parliamentary proceedings.",
-};
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const videos = [
   { id: "qMtmp9v0Uss", title: "Billion-Dollar Infrastructure: Bridges, Tunnels & World-Class Projects" },
@@ -83,6 +77,8 @@ const pressItems = [
 ];
 
 export default function MediaPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       {/* Page Hero */}
@@ -91,12 +87,12 @@ export default function MediaPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark to-transparent" />
         <div className="relative container-custom pb-12 px-4 sm:px-6 lg:px-8">
           <nav className="text-[10px] text-gray-400 mb-3 uppercase tracking-widest font-medium">
-            <Link href="/" className="hover:text-saffron">Home</Link>
+            <Link href="/" className="hover:text-saffron">{t('common.home')}</Link>
             <span className="mx-2">/</span>
-            <span className="text-white">Media</span>
+            <span className="text-white">{t('media.breadcrumb')}</span>
           </nav>
           <h1 className="font-heading font-extrabold text-white text-shadow-lg tracking-tight">
-            Media Gallery
+            {t('media.pageTitle')}
           </h1>
         </div>
       </section>
@@ -104,7 +100,7 @@ export default function MediaPage() {
       {/* Photo Gallery */}
       <section className="bg-white">
         <div className="container-custom section-padding">
-          <SectionTitle title="Photo Gallery" subtitle="Moments from the field and parliament" />
+          <SectionTitle title={t('media.photoGallery.title')} subtitle={t('media.photoGallery.subtitle')} />
           <PhotoGallery />
         </div>
       </section>
@@ -112,7 +108,7 @@ export default function MediaPage() {
       {/* Videos */}
       <section className="bg-gray-50">
         <div className="container-custom section-padding">
-          <SectionTitle title="Videos" subtitle="Latest from BJP Official Channel" />
+          <SectionTitle title={t('media.videos.title')} subtitle={t('media.videos.subtitle')} />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {videos.map((video, i) => (
               <div key={i}>
@@ -129,7 +125,7 @@ export default function MediaPage() {
               className="btn-outline text-sm inline-flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              Visit BJP YouTube Channel
+              {t('media.videos.visitChannel')}
             </a>
           </div>
         </div>
@@ -138,7 +134,7 @@ export default function MediaPage() {
       {/* Press Coverage / News Feed */}
       <section className="bg-white">
         <div className="container-custom section-padding">
-          <SectionTitle title="In the News" subtitle="Press coverage and media mentions" />
+          <SectionTitle title={t('media.news.title')} subtitle={t('media.news.subtitle')} />
           <div className="space-y-5">
             {pressItems.map((item, i) => (
               <a

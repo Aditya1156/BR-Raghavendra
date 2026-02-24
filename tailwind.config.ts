@@ -40,8 +40,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+        heading: ["var(--font-jakarta)", "var(--font-kannada)", "system-ui", "sans-serif"],
+        body: ["var(--font-inter)", "var(--font-kannada)", "system-ui", "sans-serif"],
       },
       fontSize: {
         "2xs": ["0.65rem", { lineHeight: "1" }],

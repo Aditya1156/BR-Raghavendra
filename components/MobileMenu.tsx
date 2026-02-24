@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, socialLinks } from "@/data/navigation";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitch from "./LanguageSwitch";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,6 +13,7 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   return (
     <>
@@ -35,8 +38,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               className="w-8 h-8 object-contain"
             />
             <div>
-              <div className="font-heading font-bold text-sm text-gray-900 tracking-normal">B. Y. Raghavendra</div>
-              <div className="text-[10px] text-gray-400 uppercase tracking-widest font-medium">MP, Shimoga</div>
+              <div className="font-heading font-bold text-sm text-gray-900 tracking-normal">{t('common.siteName')}</div>
+              <div className="text-[10px] text-gray-400 uppercase tracking-widest font-medium">{t('common.mpShimoga')}</div>
             </div>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 p-1" aria-label="Close menu">
@@ -61,11 +64,19 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             );
           })}
         </nav>
+
+        {/* Language Switch */}
+        <div className="px-6 py-4 border-t border-gray-100">
+          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-medium mb-2">
+            {t('common.language')}
+          </p>
+          <LanguageSwitch />
+        </div>
 
         {/* Social Links */}
         <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-gray-100">

@@ -1,15 +1,15 @@
 export interface NavLink {
-  label: string;
+  key: string;
   href: string;
 }
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Achievements", href: "/achievements" },
-  { label: "Constituency", href: "/constituency" },
-  { label: "Media", href: "/media" },
-  { label: "Contact", href: "/contact" },
+  { key: "nav.home", href: "/" },
+  { key: "nav.about", href: "/about" },
+  { key: "nav.achievements", href: "/achievements" },
+  { key: "nav.constituency", href: "/constituency" },
+  { key: "nav.media", href: "/media" },
+  { key: "nav.contact", href: "/contact" },
 ];
 
 export const socialLinks = {

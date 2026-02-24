@@ -5,11 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/data/navigation";
 import MobileMenu from "./MobileMenu";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitch from "./LanguageSwitch";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -52,14 +55,14 @@ export default function Navbar() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-heading font-bold text-sm text-gray-900 leading-tight tracking-normal">
-                  B. Y. Raghavendra
+                  {t('common.siteName')}
                 </span>
                 <span className="bg-saffron text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm hidden sm:inline-block">
-                  MP Shivamogga
+                  {t('common.siteConstituency')}
                 </span>
               </div>
               <div className="text-[10px] text-gray-400 hidden sm:block uppercase tracking-widest font-medium">
-                Member of Parliament
+                {t('common.siteRole')}
               </div>
             </div>
           </Link>
@@ -80,11 +83,13 @@ export default function Navbar() {
                       : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  {link.label}
+                  {t(link.key)}
                 </Link>
               );
             })}
           </nav>
+
+          <div className="hidden lg:block ml-3"><LanguageSwitch /></div>
 
           {/* Mobile home */}
           <Link href="/" className="lg:hidden text-gray-500 p-2 -mr-2" aria-label="Home">

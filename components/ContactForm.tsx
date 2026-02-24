@@ -1,17 +1,19 @@
 "use client";
 
 import { useForm, ValidationError } from "@formspree/react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
 
 export default function ContactForm() {
   const [state, handleSubmit] = useForm(FORMSPREE_ID);
+  const { t } = useLanguage();
 
   if (!FORMSPREE_ID) {
     return (
       <div className="bg-red-50 rounded-lg p-8 text-center">
         <p className="text-red-600 font-medium">
-          Contact form is not configured. Please set NEXT_PUBLIC_FORMSPREE_ID.
+          {t('contact.form.errorMessage')}
         </p>
       </div>
     );
@@ -26,10 +28,10 @@ export default function ContactForm() {
           </svg>
         </div>
         <h3 className="font-heading font-bold text-xl text-gray-900 mb-2">
-          Thank You!
+          {t('contact.form.thankYou')}
         </h3>
         <p className="text-gray-500">
-          Your message has been sent successfully. We will respond shortly.
+          {t('contact.form.successMessage')}
         </p>
       </div>
     );
@@ -40,7 +42,7 @@ export default function ContactForm() {
       {/* Name */}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-          Full Name <span className="text-red-500">*</span>
+          {t('contact.form.fullName')} <span className="text-red-500">*</span>
         </label>
         <input
           id="name"
@@ -48,7 +50,7 @@ export default function ContactForm() {
           name="name"
           required
           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron focus:border-saffron outline-none transition-all"
-          placeholder="Your full name"
+          placeholder={t('contact.form.namePlaceholder')}
         />
         <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-sm mt-1" />
       </div>
@@ -56,7 +58,7 @@ export default function ContactForm() {
       {/* Email */}
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-          Email Address <span className="text-red-500">*</span>
+          {t('contact.form.email')} <span className="text-red-500">*</span>
         </label>
         <input
           id="email"
@@ -64,7 +66,7 @@ export default function ContactForm() {
           name="email"
           required
           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron focus:border-saffron outline-none transition-all"
-          placeholder="your@email.com"
+          placeholder={t('contact.form.emailPlaceholder')}
         />
         <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-sm mt-1" />
       </div>
@@ -72,21 +74,21 @@ export default function ContactForm() {
       {/* Phone */}
       <div>
         <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-          Phone Number
+          {t('contact.form.phone')}
         </label>
         <input
           id="phone"
           type="tel"
           name="phone"
           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron focus:border-saffron outline-none transition-all"
-          placeholder="+91 XXXXX XXXXX"
+          placeholder={t('contact.form.phonePlaceholder')}
         />
       </div>
 
       {/* Subject */}
       <div>
         <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-          Subject <span className="text-red-500">*</span>
+          {t('contact.form.subject')} <span className="text-red-500">*</span>
         </label>
         <select
           id="subject"
@@ -94,18 +96,18 @@ export default function ContactForm() {
           required
           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron focus:border-saffron outline-none transition-all bg-white"
         >
-          <option value="">Select a subject</option>
-          <option value="General Inquiry">General Inquiry</option>
-          <option value="Constituency Issue">Constituency Issue</option>
-          <option value="Feedback">Feedback</option>
-          <option value="Other">Other</option>
+          <option value="">{t('contact.form.selectSubject')}</option>
+          <option value="General Inquiry">{t('contact.form.generalInquiry')}</option>
+          <option value="Constituency Issue">{t('contact.form.constituencyIssue')}</option>
+          <option value="Feedback">{t('contact.form.feedback')}</option>
+          <option value="Other">{t('contact.form.other')}</option>
         </select>
       </div>
 
       {/* Message */}
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-          Message <span className="text-red-500">*</span>
+          {t('contact.form.message')} <span className="text-red-500">*</span>
         </label>
         <textarea
           id="message"
@@ -113,7 +115,7 @@ export default function ContactForm() {
           required
           rows={5}
           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron focus:border-saffron outline-none transition-all resize-vertical"
-          placeholder="Write your message here..."
+          placeholder={t('contact.form.messagePlaceholder')}
         />
         <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-500 text-sm mt-1" />
       </div>
@@ -130,10 +132,10 @@ export default function ContactForm() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
             </svg>
-            Sending...
+            {t('contact.form.sending')}
           </>
         ) : (
-          "Send Message"
+          t('contact.form.sendMessage')
         )}
       </button>
     </form>

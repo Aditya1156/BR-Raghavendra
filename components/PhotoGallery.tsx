@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { galleryImages, galleryCategories } from "@/data/gallery";
+import { galleryImages, galleryCategories, galleryCategories_kn } from "@/data/gallery";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function PhotoGallery() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const { lang, t } = useLanguage();
 
   const filtered =
     activeCategory === "All"
@@ -27,7 +29,7 @@ export default function PhotoGallery() {
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            {cat}
+            {lang === 'kn' ? (galleryCategories_kn[cat] || cat) : cat}
           </button>
         ))}
       </div>
@@ -42,7 +44,7 @@ export default function PhotoGallery() {
           >
             <Image
               src={image.src}
-              alt={image.alt}
+              alt={lang === 'kn' ? image.alt_kn : image.alt}
               fill
               className="object-cover group-hover:scale-110 transition-transform duration-300"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -50,8 +52,8 @@ export default function PhotoGallery() {
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-end">
               <div className="p-3 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <p className="text-sm font-medium">{image.alt}</p>
-                <p className="text-xs text-white/70">{image.category}</p>
+                <p className="text-sm font-medium">{lang === 'kn' ? image.alt_kn : image.alt}</p>
+                <p className="text-xs text-white/70">{lang === 'kn' ? image.category_kn : image.category}</p>
               </div>
             </div>
           </button>
@@ -61,7 +63,7 @@ export default function PhotoGallery() {
       {/* Placeholder message if no real images */}
       {filtered.length === 0 && (
         <p className="text-center text-gray-400 py-12">
-          No photos in this category yet.
+          {t('media.noPhotos')}
         </p>
       )}
 
@@ -114,7 +116,7 @@ export default function PhotoGallery() {
           >
             <Image
               src={filtered[lightboxIndex].src}
-              alt={filtered[lightboxIndex].alt}
+              alt={lang === 'kn' ? filtered[lightboxIndex].alt_kn : filtered[lightboxIndex].alt}
               fill
               className="object-contain"
               sizes="100vw"

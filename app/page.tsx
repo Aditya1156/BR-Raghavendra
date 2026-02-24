@@ -1,4 +1,4 @@
-export const dynamic = "force-static";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -11,39 +11,17 @@ import GovernmentLinks from "@/components/GovernmentLinks";
 import SocialFeed from "@/components/SocialFeed";
 import { homeStats } from "@/data/stats";
 import { img } from "@/data/images";
-
-const newsItems = [
-  {
-    image: img.railway,
-    title: "Shivamogga-Shikaripura Railway Line: Tender Released for Phase 1",
-    date: "2025",
-    excerpt:
-      "South Western Railways released tender for 39.98 km new broad gauge line. Four new stations at Koralahatti, Mallapur, Ramanagara, and Shikaripura — part of the Rs 990 Crore project.",
-  },
-  {
-    image: img.infrastructure,
-    title: "Hindu Sangama Rally: 5,000+ Gather in Konandur",
-    date: "February 2026",
-    excerpt:
-      "MP Raghavendra and MLA Araga Jnanendra led a massive cultural procession in Thirthahalli taluk, culminating a month-long heritage rally series across Shivamogga district.",
-  },
-  {
-    image: img.healthcare,
-    title: "Vande Bharat Services Planned for Shivamogga",
-    date: "2025",
-    excerpt:
-      "MP Raghavendra announced Vande Bharat services to Bengaluru, Tirupati, and Kochi after the new coaching depot inauguration at Shivamogga.",
-  },
-  {
-    image: img.education,
-    title: "95,000 School Bags Distributed to Government Students",
-    date: "December 2024",
-    excerpt:
-      "Raghavendra inaugurated the distribution of 95,000 school bags to government school students across multiple districts as part of his education initiatives.",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
+  const { lang, t } = useLanguage();
+
+  const newsItemsData = (t('home.news.items') as unknown as Array<{title: string; date: string; excerpt: string}>);
+  const newsItems = newsItemsData.map((item, i) => ({
+    ...item,
+    image: [img.railway, img.infrastructure, img.healthcare, img.education][i],
+  }));
+
   return (
     <>
       {/* Hero */}
@@ -69,31 +47,25 @@ export default function Home() {
             <div>
               <div className="w-8 h-0.5 bg-saffron mb-5" />
               <h2 className="font-heading font-extrabold text-gray-900 leading-snug tracking-tight">
-                Shri B. Y. Raghavendra
+                {t('home.aboutBrief.name')}
               </h2>
               <p className="text-[10px] text-saffron font-semibold mt-3 mb-6 uppercase tracking-widest">
-                Lok Sabha Member, Shimoga
+                {t('home.aboutBrief.subtitle')}
               </p>
               <div className="space-y-4 text-gray-500 leading-relaxed text-sm">
                 <p>
-                  Born at Shikaripura on the banks of the Kumudwati River, Shri B. Y. Raghavendra
-                  first entered national politics in 2009 by winning the Shimoga Lok Sabha election.
-                  A dedicated leader, educationist, and progressive farmer, he has served the people
-                  of Shimoga constituency through multiple terms in Parliament.
+                  {t('home.aboutBrief.para1')}
                 </p>
                 <p>
-                  In the 2024 Lok Sabha elections, he secured a historic victory with a margin of
-                  over 2,43,000 votes — the highest in Karnataka — reflecting the deep trust of
-                  the people. He also serves as the Managing Trustee of Prerana Educational &
-                  Social Trust and Swami Vivekananda Education Institution, Shikaripura.
+                  {t('home.aboutBrief.para2')}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 mt-8">
                 <Link href="/about" className="btn-primary">
-                  Read Full Bio
+                  {t('common.readFullBio')}
                 </Link>
                 <Link href="/achievements" className="btn-outline">
-                  View Achievements
+                  {t('common.viewAchievements')}
                 </Link>
               </div>
             </div>
@@ -102,14 +74,14 @@ export default function Home() {
       </section>
 
       {/* Statistics */}
-      <StatsGrid stats={homeStats} variant="saffron" />
+      <StatsGrid stats={homeStats.map(s => ({ ...s, label: lang === 'kn' ? s.label_kn : s.label }))} variant="saffron" />
 
       {/* News/Updates */}
       <section className="bg-gray-50">
         <div className="container-custom section-padding">
           <SectionTitle
-            title="Latest Updates"
-            subtitle="Key initiatives for the development of Shimoga"
+            title={t('home.news.title')}
+            subtitle={t('home.news.subtitle')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {newsItems.map((item, i) => (
@@ -118,7 +90,7 @@ export default function Home() {
           </div>
           <div className="text-center mt-12">
             <Link href="/achievements" className="btn-outline text-sm">
-              View All Achievements
+              {t('common.viewAllAchievements')}
             </Link>
           </div>
         </div>
@@ -127,17 +99,17 @@ export default function Home() {
       {/* Media Section */}
       <section className="bg-gray-900">
         <div className="container-custom section-padding">
-          <SectionTitle title="Media" light />
+          <SectionTitle title={t('home.media.title')} light />
 
           {/* Photo Gallery Grid — masonry-style layout */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
             {/* Large featured image */}
             <Link href="/media" className="group relative col-span-2 row-span-2 rounded-xl overflow-hidden">
-              <img src="/images/gallery/7.jpg" alt="BJP Rally Speech" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src="/images/gallery/7.jpg" alt={t('home.galleryAlts.bjpRallySpeech')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
-                <span className="inline-block px-2.5 py-1 bg-saffron/90 text-white text-[10px] font-bold uppercase tracking-wider rounded mb-2">Photo Gallery</span>
-                <p className="text-white font-bold text-sm">Public Rallies & Events</p>
+                <span className="inline-block px-2.5 py-1 bg-saffron/90 text-white text-[10px] font-bold uppercase tracking-wider rounded mb-2">{t('home.media.photoGallery')}</span>
+                <p className="text-white font-bold text-sm">{t('home.media.publicRallies')}</p>
               </div>
               <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
                 <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
@@ -146,18 +118,18 @@ export default function Home() {
 
             {/* Smaller gallery images */}
             {[
-              { img: "/images/gallery/2.jpg", alt: "Temple Visit" },
-              { img: "/images/gallery/3.jpg", alt: "Rally Procession" },
-              { img: "/images/gallery/4.jpg", alt: "Inauguration Ceremony" },
-              { img: "/images/gallery/5.jpg", alt: "DISHA Meeting" },
-              { img: "/images/gallery/6.jpg", alt: "BJP Party Event" },
-              { img: "/images/gallery/8.jpg", alt: "Cultural Event" },
-              { img: "/images/gallery/9.jpg", alt: "Community Meeting" },
-              { img: "/images/gallery/10.jpg", alt: "Constituency Visit" },
-              { img: "/images/gallery/11.jpg", alt: "Public Address" },
-              { img: "/images/gallery/12.jpg", alt: "Development Work" },
-              { img: "/images/gallery/13.jpg", alt: "Inauguration Event" },
-              { img: "/images/gallery/14.jpg", alt: "Constituency Inspection" },
+              { img: "/images/gallery/2.jpg", alt: t('home.galleryAlts.templeVisit') },
+              { img: "/images/gallery/3.jpg", alt: t('home.galleryAlts.rallyProcession') },
+              { img: "/images/gallery/4.jpg", alt: t('home.galleryAlts.inaugurationCeremony') },
+              { img: "/images/gallery/5.jpg", alt: t('home.galleryAlts.dishaMeeting') },
+              { img: "/images/gallery/6.jpg", alt: t('home.galleryAlts.bjpPartyEvent') },
+              { img: "/images/gallery/8.jpg", alt: t('home.galleryAlts.culturalEvent') },
+              { img: "/images/gallery/9.jpg", alt: t('home.galleryAlts.communityMeeting') },
+              { img: "/images/gallery/10.jpg", alt: t('home.galleryAlts.constituencyVisit') },
+              { img: "/images/gallery/11.jpg", alt: t('home.galleryAlts.publicAddress') },
+              { img: "/images/gallery/12.jpg", alt: t('home.galleryAlts.developmentWork') },
+              { img: "/images/gallery/13.jpg", alt: t('home.galleryAlts.inaugurationEvent') },
+              { img: "/images/gallery/14.jpg", alt: t('home.galleryAlts.constituencyInspection') },
             ].map((photo, i) => (
               <Link
                 key={i}
@@ -181,10 +153,10 @@ export default function Home() {
           {/* Category Links Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
             {[
-              { title: "Photo Gallery", count: "16+ Photos", href: "/media", color: "from-saffron to-orange-600" },
-              { title: "Videos", count: "Speeches & Events", href: "/media", color: "from-red-600 to-red-500" },
-              { title: "In Parliament", count: "Sessions & Debates", href: "/achievements", color: "from-blue-700 to-blue-500" },
-              { title: "Constituency", count: "Shimoga Development", href: "/constituency", color: "from-green-700 to-green-500" },
+              { title: t('home.media.photoGallery'), count: t('home.media.photos16'), href: "/media", color: "from-saffron to-orange-600" },
+              { title: t('home.media.videos'), count: t('home.media.speechesEvents'), href: "/media", color: "from-red-600 to-red-500" },
+              { title: t('home.media.inParliament'), count: t('home.media.sessionsDebates'), href: "/achievements", color: "from-blue-700 to-blue-500" },
+              { title: t('home.media.constituency'), count: t('home.media.shimogaDevelopment'), href: "/constituency", color: "from-green-700 to-green-500" },
             ].map((item) => (
               <Link
                 key={item.title}
@@ -207,23 +179,23 @@ export default function Home() {
       {/* Featured Video */}
       <section className="bg-white">
         <div className="container-custom section-padding">
-          <SectionTitle title="Watch Latest" />
+          <SectionTitle title={t('home.video.title')} />
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
             <div className="lg:col-span-3">
               <VideoEmbed videoId="qMtmp9v0Uss" title="Billion-Dollar Infrastructure: Bridges, Tunnels & World-Class Projects" />
             </div>
             <div className="lg:col-span-2 space-y-5">
               <h3 className="font-heading font-bold text-gray-900">
-                Recent Videos
+                {t('home.video.recentVideos')}
               </h3>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Latest from BJP Official Channel — development, governance, and nation building.
+                {t('home.video.description')}
               </p>
               <div className="space-y-3">
                 {[
-                  { id: "63dhYw1klck", title: "Expressway to Airways: India's Fast Track" },
-                  { id: "0SapIyX3cPk", title: "PM Kisan: Support & Strength for Farmers" },
-                  { id: "nNdS_dZXV1A", title: "Bharat Taxi: The Real Game Changer" },
+                  { id: "63dhYw1klck", title: t('home.video.video1') },
+                  { id: "0SapIyX3cPk", title: t('home.video.video2') },
+                  { id: "nNdS_dZXV1A", title: t('home.video.video3') },
                 ].map((video) => (
                   <a
                     key={video.id}
@@ -243,7 +215,7 @@ export default function Home() {
                 ))}
               </div>
               <Link href="/media" className="btn-outline text-sm inline-block">
-                All Videos
+                {t('common.allVideos')}
               </Link>
             </div>
           </div>
@@ -262,13 +234,13 @@ export default function Home() {
         <div className="relative container-custom py-24 px-4 sm:px-6 lg:px-8 text-center">
           <div className="w-8 h-0.5 bg-saffron mx-auto mb-6" />
           <h2 className="font-heading font-extrabold text-white mb-4 tracking-tight">
-            Shimoga — Gateway to Malnad
+            {t('home.constituencyHighlight.title')}
           </h2>
           <p className="text-gray-400 max-w-lg mx-auto mb-8 text-sm leading-relaxed">
-            Home to Jog Falls, the Western Ghats, and a rich cultural heritage.
+            {t('home.constituencyHighlight.subtitle')}
           </p>
           <Link href="/constituency" className="btn-primary inline-block">
-            Explore Constituency
+            {t('common.exploreConstituency')}
           </Link>
         </div>
       </section>

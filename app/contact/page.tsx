@@ -1,19 +1,17 @@
-export const dynamic = "force-static";
+"use client";
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import ContactForm from "@/components/ContactForm";
 import { socialLinks } from "@/data/navigation";
 import { img } from "@/data/images";
-
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Shri B. Y. Raghavendra, MP Shimoga. Contact the Lok Sabha office or constituency office in Shivamogga, Karnataka.",
-};
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+
+  const faqItems = t('contact.faq.items') as unknown as Array<{q: string; a: string}>;
+
   return (
     <>
       {/* Page Hero */}
@@ -22,12 +20,12 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark to-transparent" />
         <div className="relative container-custom pb-12 px-4 sm:px-6 lg:px-8">
           <nav className="text-[10px] text-gray-400 mb-3 uppercase tracking-widest font-medium">
-            <Link href="/" className="hover:text-saffron">Home</Link>
+            <Link href="/" className="hover:text-saffron">{t('common.home')}</Link>
             <span className="mx-2">/</span>
-            <span className="text-white">Contact</span>
+            <span className="text-white">{t('contact.breadcrumb')}</span>
           </nav>
           <h1 className="font-heading font-extrabold text-white text-shadow-lg tracking-tight">
-            Contact Us
+            {t('contact.pageTitle')}
           </h1>
         </div>
       </section>
@@ -41,11 +39,10 @@ export default function ContactPage() {
               <div>
                 <div className="w-16 h-1 bg-saffron mb-4" />
                 <h2 className="text-2xl font-heading font-bold text-gray-900">
-                  Get in Touch
+                  {t('contact.getInTouch')}
                 </h2>
                 <p className="text-gray-500 mt-2">
-                  We welcome your feedback, suggestions, and concerns regarding the
-                  development of Shimoga constituency.
+                  {t('contact.getInTouchDesc')}
                 </p>
               </div>
 
@@ -55,11 +52,12 @@ export default function ContactPage() {
                   <svg className="w-5 h-5 text-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
-                  Lok Sabha Office
+                  {t('contact.lokSabhaOffice')}
                 </h3>
                 <p className="text-sm text-gray-500 mt-2">
-                  Parliament House Annexe,<br />
-                  New Delhi - 110001
+                  {t('contact.lokSabhaAddress').split('\n').map((line: string, i: number) => (
+                    <span key={i}>{line}<br /></span>
+                  ))}
                 </p>
               </div>
 
@@ -70,12 +68,12 @@ export default function ContactPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  Constituency Office
+                  {t('contact.constituencyOffice')}
                 </h3>
                 <p className="text-sm text-gray-500 mt-2">
-                  Maitri Nilaya, 7th Cross,<br />
-                  3rd Stage, 2nd Block, Vinobhanagar,<br />
-                  Shimoga, Karnataka
+                  {t('contact.constituencyAddress').split('\n').map((line: string, i: number) => (
+                    <span key={i}>{line}<br /></span>
+                  ))}
                 </p>
               </div>
 
@@ -85,16 +83,16 @@ export default function ContactPage() {
                   <svg className="w-5 h-5 text-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  Office Hours
+                  {t('contact.officeHours')}
                 </h3>
                 <p className="text-sm text-gray-500 mt-2">
-                  Monday - Friday: 10:00 AM - 5:00 PM
+                  {t('contact.officeHoursValue')}
                 </p>
               </div>
 
               {/* Social Links */}
               <div>
-                <h3 className="font-heading font-bold text-gray-900 mb-3">Follow Us</h3>
+                <h3 className="font-heading font-bold text-gray-900 mb-3">{t('contact.followUs')}</h3>
                 <div className="flex gap-3">
                   <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-saffron/10 rounded-full flex items-center justify-center text-saffron hover:bg-saffron hover:text-white transition-all" aria-label="Facebook">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
@@ -116,7 +114,7 @@ export default function ContactPage() {
             <div className="lg:col-span-3">
               <div className="bg-gray-50 rounded-lg p-6 md:p-8">
                 <h3 className="font-heading font-bold text-xl text-gray-900 mb-6">
-                  Send a Message
+                  {t('contact.sendMessage')}
                 </h3>
                 <ContactForm />
               </div>
@@ -128,22 +126,9 @@ export default function ContactPage() {
       {/* FAQ */}
       <section className="bg-gray-50">
         <div className="container-custom section-padding">
-          <SectionTitle title="Frequently Asked Questions" />
+          <SectionTitle title={t('contact.faq.title')} />
           <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "How can I meet the MP?",
-                a: "You can visit the constituency office in Shivamogga during office hours (Monday-Friday, 10 AM - 5 PM) or send a request through the contact form above.",
-              },
-              {
-                q: "How do I raise a constituency issue?",
-                a: "Please use the contact form with 'Constituency Issue' as the subject. Provide details of the issue and your contact information for follow-up.",
-              },
-              {
-                q: "Can I submit a grievance?",
-                a: "Yes, you can submit grievances through the contact form or visit the constituency office in person. All grievances are documented and addressed systematically.",
-              },
-            ].map((item, i) => (
+            {faqItems.map((item, i) => (
               <div key={i} className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="font-heading font-bold text-gray-900">{item.q}</h3>
                 <p className="text-sm text-gray-500 mt-2">{item.a}</p>

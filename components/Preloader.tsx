@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Preloader() {
   const [loaded, setLoaded] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     // Wait for window load or timeout (whichever comes first)
@@ -55,10 +57,10 @@ export default function Preloader() {
         {/* Name */}
         <div className="text-center">
           <p className="font-heading font-bold text-sm text-gray-900 tracking-normal">
-            B. Y. Raghavendra
+            {t('preloader.name')}
           </p>
           <p className="text-[10px] text-gray-400 uppercase tracking-widest font-medium mt-1">
-            Member of Parliament
+            {t('preloader.role')}
           </p>
         </div>
 

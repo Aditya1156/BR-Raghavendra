@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { navLinks, socialLinks } from "@/data/navigation";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer>
       <div className="tricolor-bar" />
@@ -19,21 +24,20 @@ export default function Footer() {
                 />
                 <div>
                   <h3 className="text-white font-heading font-bold text-sm tracking-normal">
-                    B. Y. Raghavendra
+                    {t('common.siteName')}
                   </h3>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-medium">Member of Parliament</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-widest font-medium">{t('common.siteRole')}</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-gray-500">
-                Serving the people of Shimoga constituency with dedication towards
-                development, infrastructure, and welfare.
+                {t('footer.description')}
               </p>
             </div>
 
             {/* Column 2: Quick Links */}
             <div>
               <h3 className="text-white font-heading font-bold text-xs mb-5 uppercase tracking-widest">
-                Quick Links
+                {t('footer.quickLinks')}
               </h3>
               <ul className="space-y-2.5">
                 {navLinks.map((link) => (
@@ -42,7 +46,7 @@ export default function Footer() {
                       href={link.href}
                       className="text-sm text-gray-500 hover:text-saffron transition-colors"
                     >
-                      {link.label}
+                      {t(link.key)}
                     </Link>
                   </li>
                 ))}
@@ -52,18 +56,18 @@ export default function Footer() {
             {/* Column 3: Contact */}
             <div>
               <h3 className="text-white font-heading font-bold text-xs mb-5 uppercase tracking-widest">
-                Contact
+                {t('footer.contact')}
               </h3>
               <div className="space-y-4 text-sm">
                 <div>
-                  <p className="label mb-1">Lok Sabha Office</p>
+                  <p className="label mb-1">{t('footer.lokSabhaOffice')}</p>
                   <p className="text-gray-500">
-                    Parliament House Annexe, New Delhi - 110001
+                    {t('footer.lokSabhaAddress')}
                   </p>
                 </div>
                 <div>
-                  <p className="label mb-1">Constituency Office</p>
-                  <p className="text-gray-500">Maitri Nilaya, 7th Cross, 3rd Stage, Vinobhanagar, Shimoga</p>
+                  <p className="label mb-1">{t('footer.constituencyOffice')}</p>
+                  <p className="text-gray-500">{t('footer.constituencyAddress')}</p>
                 </div>
               </div>
             </div>
@@ -88,10 +92,10 @@ export default function Footer() {
           {/* Divider + Copyright */}
           <div className="border-t border-white/5 pt-6 text-center space-y-2">
             <p className="text-xs text-gray-600">
-              &copy; {new Date().getFullYear()} Shri B. Y. Raghavendra, MP Shimoga.
+              &copy; {new Date().getFullYear()} {t('footer.copyright')}
             </p>
             <p className="text-xs text-gray-600">
-              Designed by{" "}
+              {t('footer.designedBy')}{" "}
               <a
                 href="https://thenexturl.in"
                 target="_blank"
