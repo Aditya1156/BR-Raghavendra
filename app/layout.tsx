@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import Preloader from "@/components/Preloader";
+import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 const inter = Inter({
@@ -95,7 +96,7 @@ export default function RootLayout({
         <ClientProviders>
           <Preloader />
           <Navbar />
-          <main>{children}</main>
+          <main><PageTransition>{children}</PageTransition></main>
           <Footer />
           <ScrollToTop />
         </ClientProviders>
