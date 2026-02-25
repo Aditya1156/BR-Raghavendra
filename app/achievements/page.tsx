@@ -109,7 +109,7 @@ export default function AchievementsPage() {
       <section className="bg-saffron">
         <div className="container-custom py-16 px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-heading font-extrabold text-white mb-4 tracking-tight">
-            {t('achievements.cta.heading')}
+            {t('achievements.cta.title')}
           </h2>
           <p className="text-white/70 mb-6 text-sm">
             {t('achievements.cta.subtitle')}

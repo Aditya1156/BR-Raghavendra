@@ -58,41 +58,41 @@ export default function AboutPage() {
 
                   <div className="border-t border-gray-200 mt-4 pt-4 space-y-2.5 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.bornLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.born')}</span>
                       <span className="text-gray-700 font-semibold">{t('about.profileCard.bornValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.birthplaceLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.birthplace')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.birthplaceValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.fatherLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.father')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.fatherValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.motherLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.mother')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.motherValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.educationLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.education')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.educationValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.spouseLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.spouse')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.spouseValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.firstElectedLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.firstElected')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.firstElectedValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.constituencyLabel')}</span>
+                      <span className="text-gray-400 uppercase tracking-wider">{t('about.profileCard.constituency')}</span>
                       <span className="text-gray-700 font-medium">{t('about.profileCard.constituencyValue')}</span>
                     </div>
                   </div>
 
                   <div className="border-t border-gray-200 mt-4 pt-4">
-                    <p className="text-[10px] text-gray-400 uppercase tracking-widest font-semibold mb-2">{t('about.profileCard.addressLabel')}</p>
+                    <p className="text-[10px] text-gray-400 uppercase tracking-widest font-semibold mb-2">{t('about.profileCard.address')}</p>
                     <p className="text-xs text-gray-500 leading-relaxed">
                       {t('about.profileCard.addressValue')}
                     </p>
@@ -127,10 +127,10 @@ export default function AboutPage() {
               </p>
 
               <h3 className="font-heading text-xl font-bold text-gray-900 tracking-tight">
-                {t('about.bio.politicsTitle')}
+                {t('about.bio.entryTitle')}
               </h3>
               <p>
-                {t('about.bio.politicsP1')}
+                {t('about.bio.entryP1')}
               </p>
 
               <h3 className="font-heading text-xl font-bold text-gray-900 tracking-tight">
