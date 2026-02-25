@@ -91,6 +91,56 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.youtube.com" />
         <link rel="preconnect" href="https://img.youtube.com" />
         <meta name="theme-color" content="#FF8000" />
+        <link rel="canonical" href="https://byraghavendra.in" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "B. Y. Raghavendra",
+              alternateName: "Shri B. Y. Raghavendra",
+              jobTitle: "Member of Parliament",
+              description:
+                "Four-time Member of Parliament from Shimoga, Karnataka. BJP leader dedicated to development and welfare.",
+              url: "https://byraghavendra.in",
+              image: "https://byraghavendra.in/images/og-image.png",
+              sameAs: [
+                "https://x.com/BYRBJP",
+                "https://www.facebook.com/OfficialBYRaghavendra",
+                "https://www.instagram.com/byaboraghavendra",
+              ],
+              affiliation: {
+                "@type": "Organization",
+                name: "Bharatiya Janata Party",
+                url: "https://www.bjp.org",
+              },
+              worksFor: {
+                "@type": "Organization",
+                name: "Lok Sabha, Parliament of India",
+                url: "https://sansad.in",
+              },
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Shimoga",
+                addressRegion: "Karnataka",
+                addressCountry: "IN",
+              },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "B. Y. Raghavendra - MP Shimoga",
+              url: "https://byraghavendra.in",
+              inLanguage: ["en", "kn"],
+            }),
+          }}
+        />
       </head>
       <body>
         <ClientProviders>
