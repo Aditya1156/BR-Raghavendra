@@ -15,6 +15,6 @@ export const navLinks: NavLink[] = [
 export const socialLinks = {
   twitter: "https://x.com/BYRBJP",
   facebook: "https://www.facebook.com/BYRBJP",
-  youtube: "https://www.youtube.com/@bjp",
+  youtube: "https://www.youtube.com/@BYRaghavendraBJP",
   instagram: "https://www.instagram.com/byrbjp",
 };

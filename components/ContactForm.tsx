@@ -6,14 +6,26 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
 
 export default function ContactForm() {
-  const [state, handleSubmit] = useForm(FORMSPREE_ID);
+  // Formspree's useForm throws synchronously on a falsy id, which would crash
+  // the entire static export (output: 'export' fails the whole build if one
+  // page fails to prerender). Fall back to a dummy id so it never throws; the
+  // guard below already prevents the form from rendering when unconfigured.
+  const [state, handleSubmit] = useForm(FORMSPREE_ID || "unconfigured");
   const { t } = useLanguage();
 
   if (!FORMSPREE_ID) {
     return (
-      <div className="bg-red-50 rounded-lg p-8 text-center">
-        <p className="text-red-600 font-medium">
-          {t('contact.form.errorMessage')}
+      <div className="bg-saffron/5 border border-saffron/20 rounded-lg p-8 text-center">
+        <div className="w-14 h-14 bg-saffron/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg className="w-7 h-7 text-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 className="font-heading font-bold text-lg text-gray-900 mb-2">
+          {t('contact.form.unavailableTitle')}
+        </h3>
+        <p className="text-gray-500 text-sm max-w-sm mx-auto">
+          {t('contact.form.unavailableMessage')}
         </p>
       </div>
     );

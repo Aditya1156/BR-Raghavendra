@@ -14,7 +14,7 @@ import { img } from "@/data/images";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const newsItemsData = (t('home.news.items') as unknown as Array<{title: string; date: string; excerpt: string}>);
   const newsItems = newsItemsData.map((item, i) => ({
@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       {/* Statistics */}
-      <StatsGrid stats={homeStats.map(s => ({ ...s, label: lang === 'kn' ? s.label_kn : s.label }))} variant="saffron" />
+      <StatsGrid stats={homeStats} variant="saffron" />
 
       {/* News/Updates */}
       <section className="bg-gray-50">
@@ -105,7 +105,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
             {/* Large featured image */}
             <Link href="/media" className="group relative col-span-2 row-span-2 rounded-xl overflow-hidden">
-              <img src="/images/gallery/7.jpg" alt={t('home.galleryAlts.bjpRallySpeech')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <Image src="/images/gallery/7.jpg" alt={t('home.galleryAlts.bjpRallySpeech')} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
                 <span className="inline-block px-2.5 py-1 bg-saffron/90 text-white text-[10px] font-bold uppercase tracking-wider rounded mb-2">{t('home.media.photoGallery')}</span>
@@ -136,10 +136,12 @@ export default function Home() {
                 href="/media"
                 className="group relative aspect-square rounded-xl overflow-hidden"
               >
-                <img
+                <Image
                   src={photo.img}
                   alt={photo.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300" />

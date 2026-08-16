@@ -7,7 +7,7 @@ import { img } from "@/data/images";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ConstituencyPage() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const devItems = t('constituency.development.items') as unknown as Array<{title: string; desc: string; status: string}>;
   const heritageItems = t('constituency.heritage.items') as unknown as Array<{title: string; desc: string}>;
@@ -27,7 +27,7 @@ export default function ConstituencyPage() {
           <h1 className="font-heading font-extrabold text-white text-shadow-lg tracking-tight">
             {t('constituency.pageTitle')}
           </h1>
-          <p className="text-sm text-gray-300/60 mt-2 tracking-wide">{t('constituency.subtitle')}</p>
+          <p className="text-sm text-gray-300/60 mt-2 tracking-wide">{t('constituency.pageSubtitle')}</p>
         </div>
       </section>
 
@@ -35,19 +35,17 @@ export default function ConstituencyPage() {
       <section className="bg-white">
         <div className="container-custom section-padding">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Map placeholder */}
-            <div className="bg-gray-100 rounded-lg aspect-[4/3] flex items-center justify-center">
-              <div className="text-center p-8">
-                <svg className="w-20 h-20 text-saffron mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                </svg>
-                <h3 className="font-heading font-bold text-xl text-gray-700">
-                  {t('constituency.mapTitle')}
-                </h3>
-                <p className="text-gray-400 text-sm mt-2">
-                  {t('constituency.mapPlaceholder')}
-                </p>
-              </div>
+            {/* Constituency map */}
+            <div className="rounded-lg overflow-hidden aspect-[4/3] shadow-md">
+              <iframe
+                title={t('constituency.mapTitle')}
+                src="https://www.google.com/maps?q=Shivamogga,+Karnataka,+India&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
 
             {/* Key Facts */}
@@ -75,7 +73,7 @@ export default function ConstituencyPage() {
               <div className="mt-8">
                 <h3 className="font-heading font-bold text-lg text-gray-900 mb-3">{t('constituency.highlights')}</h3>
                 <ul className="space-y-2">
-                  {(lang === 'kn' ? constituencyInfo.highlights_kn : constituencyInfo.highlights).map((h) => (
+                  {constituencyInfo.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2 text-sm text-gray-600">
                       <span className="w-2 h-2 bg-saffron rounded-full mt-1.5 flex-shrink-0" />
                       {h}
@@ -105,9 +103,9 @@ export default function ConstituencyPage() {
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <h3 className="font-heading font-bold text-gray-900 mb-2">
-                  {lang === 'kn' ? segment.name_kn : segment.name}
+                  {segment.name}
                 </h3>
-                <p className="text-sm text-gray-500">{lang === 'kn' ? segment.description_kn : segment.description}</p>
+                <p className="text-sm text-gray-500">{segment.description}</p>
               </div>
             ))}
           </div>

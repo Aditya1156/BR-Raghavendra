@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Preloader() {
@@ -47,10 +48,13 @@ export default function Preloader() {
       <div className="flex flex-col items-center gap-5">
         {/* Logo with pulse */}
         <div className="relative">
-          <img
+          <Image
             src="/images/BJP-Logo-SVG_001.svg"
             alt="Loading"
+            width={64}
+            height={64}
             className="w-16 h-16 object-contain animate-pulse"
+            priority
           />
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { img } from "@/data/images";
@@ -39,11 +40,14 @@ export default function Hero() {
           {heroSlides.map((image, i) => (
             <div key={i} className="flex-[0_0_100%] min-w-0 relative">
               <div className="relative w-full bg-gray-900">
-                <img
+                <Image
                   src={image}
                   alt={`Banner ${i + 1}`}
+                  width={11520}
+                  height={3456}
                   className="w-full h-auto block"
-                  loading={i === 0 ? "eager" : "lazy"}
+                  sizes="100vw"
+                  priority={i === 0}
                 />
               </div>
             </div>

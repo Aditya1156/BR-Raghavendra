@@ -7,15 +7,9 @@ import VideoEmbed from "@/components/VideoEmbed";
 import SocialFeed from "@/components/SocialFeed";
 import { img } from "@/data/images";
 import { useLanguage } from "@/contexts/LanguageContext";
+import youtubeData from "@/data/youtube-data.json";
 
-const videos = [
-  { id: "qMtmp9v0Uss", title: "Billion-Dollar Infrastructure: Bridges, Tunnels & World-Class Projects" },
-  { id: "63dhYw1klck", title: "Expressway to Airways: India's Fast Track Under PM Modi" },
-  { id: "0SapIyX3cPk", title: "PM Kisan: Support & Strength for Farmers" },
-  { id: "nNdS_dZXV1A", title: "Bharat Taxi: The Real Game Changer" },
-  { id: "A0VbIRQumAk", title: "Sarathi — Dignity of Every Profession: HM Amit Shah" },
-  { id: "tUAp5mPZb4A", title: "World AI Summit: India's Global Technology Leadership" },
-];
+const videos = youtubeData.videos.map((v) => ({ id: v.id, title: v.title }));
 
 const pressItems = [
   {
@@ -119,7 +113,7 @@ export default function MediaPage() {
           </div>
           <div className="text-center mt-10">
             <a
-              href="https://www.youtube.com/@bjp"
+              href="https://www.youtube.com/@BYRaghavendraBJP"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline text-sm inline-flex items-center gap-2"
@@ -136,25 +130,29 @@ export default function MediaPage() {
         <div className="container-custom section-padding">
           <SectionTitle title={t('media.news.title')} subtitle={t('media.news.subtitle')} />
           <div className="space-y-5">
-            {pressItems.map((item, i) => (
-              <a
-                key={i}
-                href={item.url}
-                target={item.url !== "#" ? "_blank" : undefined}
-                rel={item.url !== "#" ? "noopener noreferrer" : undefined}
-                className="block bg-gray-50 rounded-lg p-6 hover:shadow-md transition-shadow border-l-4 border-saffron group"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-[10px] font-semibold text-saffron uppercase tracking-widest">{item.date}</span>
-                  <span className="text-[10px] text-gray-300">|</span>
-                  <span className="text-[10px] font-medium text-gray-400 uppercase tracking-widest">{item.source}</span>
-                </div>
-                <h3 className="font-heading font-bold text-gray-900 tracking-tight group-hover:text-saffron transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-gray-400 mt-2 leading-relaxed">{item.excerpt}</p>
-              </a>
-            ))}
+            {pressItems.map((item, i) => {
+              const hasLink = item.url !== "#";
+              const Tag = hasLink ? "a" : "div";
+              return (
+                <Tag
+                  key={i}
+                  href={hasLink ? item.url : undefined}
+                  target={hasLink ? "_blank" : undefined}
+                  rel={hasLink ? "noopener noreferrer" : undefined}
+                  className={`block bg-gray-50 rounded-lg p-6 border-l-4 border-saffron group ${hasLink ? "hover:shadow-md transition-shadow" : ""}`}
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-[10px] font-semibold text-saffron uppercase tracking-widest">{item.date}</span>
+                    <span className="text-[10px] text-gray-300">|</span>
+                    <span className="text-[10px] font-medium text-gray-400 uppercase tracking-widest">{item.source}</span>
+                  </div>
+                  <h3 className={`font-heading font-bold text-gray-900 tracking-tight transition-colors ${hasLink ? "group-hover:text-saffron" : ""}`}>
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-gray-400 mt-2 leading-relaxed">{item.excerpt}</p>
+                </Tag>
+              );
+            })}
           </div>
         </div>
       </section>

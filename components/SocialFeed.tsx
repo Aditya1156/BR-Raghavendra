@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { socialLinks } from "@/data/navigation";
 import InstagramVideo from "./InstagramVideo";
 import rawFacebookData from "@/data/facebook-data.json";
@@ -463,9 +464,11 @@ export default function SocialFeed() {
             <div className="flex items-center gap-4">
               <div className="relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-full" />
-                <img
+                <Image
                   src={instagramData.user.localProfileImage || "/images/instagram/profile.jpg"}
                   alt="@byrbjp"
+                  width={48}
+                  height={48}
                   className="relative w-12 h-12 rounded-full object-cover border-2 border-gray-950"
                 />
               </div>
@@ -504,10 +507,12 @@ export default function SocialFeed() {
                 {post.isVideo && post.localVideo ? (
                   <InstagramVideo src={post.localVideo} poster={post.image} />
                 ) : (
-                  <img
+                  <Image
                     src={post.image}
                     alt="Instagram post"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 640px) 25vw, 20vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
                 )}
@@ -551,15 +556,19 @@ export default function SocialFeed() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               {twitterData.user.localProfileImage ? (
-                <img
+                <Image
                   src={twitterData.user.localProfileImage}
                   alt="@BYRBJP"
+                  width={44}
+                  height={44}
                   className="w-11 h-11 rounded-full object-cover border-2 border-gray-800"
                 />
               ) : (
-                <img
+                <Image
                   src="/images/twitter/profile.jpg"
                   alt="@BYRBJP"
+                  width={44}
+                  height={44}
                   className="w-11 h-11 rounded-full object-cover border-2 border-gray-800"
                 />
               )}
@@ -598,7 +607,7 @@ export default function SocialFeed() {
                 className="group block bg-white/[0.04] border border-white/[0.06] rounded-xl p-5 hover:bg-white/[0.07] hover:border-white/[0.12] transition-all"
               >
                 <div className="flex items-start gap-3 mb-3">
-                  <img src={twitterData.user.localProfileImage || "/images/twitter/profile.jpg"} alt="" className="w-8 h-8 rounded-full flex-shrink-0" />
+                  <Image src={twitterData.user.localProfileImage || "/images/twitter/profile.jpg"} alt="" width={32} height={32} className="w-8 h-8 rounded-full flex-shrink-0" />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-bold text-white">{twitterData.user.name || "B Y Raghavendra"}</span>
@@ -636,9 +645,11 @@ export default function SocialFeed() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               {facebookData.page.localProfileImage ? (
-                <img
+                <Image
                   src={facebookData.page.localProfileImage}
                   alt="@BYRBJP"
+                  width={44}
+                  height={44}
                   className="w-11 h-11 rounded-full object-cover border-2 border-gray-800"
                 />
               ) : (
@@ -679,11 +690,13 @@ export default function SocialFeed() {
                 className="group block bg-white/[0.04] border border-white/[0.06] rounded-xl overflow-hidden hover:bg-white/[0.07] hover:border-white/[0.12] transition-all"
               >
                 {post.image && (
-                  <div className="aspect-[2/1] overflow-hidden">
-                    <img
+                  <div className="relative aspect-[2/1] overflow-hidden">
+                    <Image
                       src={post.image}
                       alt=""
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                   </div>

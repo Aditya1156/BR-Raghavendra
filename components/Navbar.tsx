@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/data/navigation";
 import MobileMenu from "./MobileMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
-import LanguageSwitch from "./LanguageSwitch";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -47,10 +47,13 @@ export default function Navbar() {
 
           {/* Logo + Name */}
           <Link href="/" className="flex items-center gap-3">
-            <img
+            <Image
               src="/images/BJP-Logo-SVG_001.svg"
               alt="BJP"
+              width={36}
+              height={36}
               className="w-9 h-9 object-contain"
+              priority
             />
             <div>
               <div className="flex items-center gap-2">
@@ -88,8 +91,6 @@ export default function Navbar() {
               );
             })}
           </nav>
-
-          <div className="hidden lg:block ml-3"><LanguageSwitch /></div>
 
           {/* Mobile home */}
           <Link href="/" className="lg:hidden text-gray-500 p-2 -mr-2" aria-label="Home">

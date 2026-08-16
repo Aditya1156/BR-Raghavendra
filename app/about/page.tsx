@@ -9,7 +9,7 @@ import { img } from "@/data/images";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function AboutPage() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <>
@@ -183,8 +183,8 @@ export default function AboutPage() {
               <TimelineItem
                 key={entry.year}
                 year={entry.year}
-                title={lang === 'kn' ? entry.title_kn : entry.title}
-                description={lang === 'kn' ? entry.description_kn : entry.description}
+                title={entry.title}
+                description={entry.description}
                 index={i}
                 total={politicalTimeline.length}
               />

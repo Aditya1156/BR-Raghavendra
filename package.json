@@ -10,7 +10,8 @@
     "fetch:facebook": "node scripts/fetch-facebook.js",
     "fetch:twitter": "node scripts/fetch-twitter.js",
     "fetch:instagram": "node scripts/fetch-instagram.js",
-    "fetch:all": "node scripts/fetch-facebook.js && node scripts/fetch-twitter.js && node scripts/fetch-instagram.js",
+    "fetch:youtube": "node scripts/fetch-youtube.js",
+    "fetch:all": "node scripts/fetch-facebook.js && node scripts/fetch-twitter.js && node scripts/fetch-instagram.js && node scripts/fetch-youtube.js",
     "prebuild:fresh": "npm run fetch:all && next build"
   },
   "dependencies": {

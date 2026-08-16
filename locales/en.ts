@@ -5,7 +5,6 @@ export const en = {
     siteConstituency: "MP Shivamogga",
     mpShimoga: "MP, Shimoga",
     bjp: "Bharatiya Janata Party",
-    language: "Language",
     readFullBio: "Read Full Bio",
     viewAchievements: "View Achievements",
     viewAllAchievements: "View All Achievements",
@@ -235,7 +234,6 @@ export const en = {
     pageSubtitle: "Gateway to the Malnad Region",
     breadcrumb: "Constituency",
     mapTitle: "Shimoga Constituency Map",
-    mapPlaceholder: "Replace with actual constituency map image",
     keyFacts: "Key Facts",
     labels: {
       district: "District",
@@ -309,7 +307,8 @@ export const en = {
       sendMessage: "Send Message",
       thankYou: "Thank You!",
       successMessage: "Your message has been sent successfully. We will respond shortly.",
-      errorMessage: "Contact form is not configured. Please set NEXT_PUBLIC_FORMSPREE_ID.",
+      unavailableTitle: "Online Messaging Coming Soon",
+      unavailableMessage: "We're setting up online messaging for a smoother experience. In the meantime, please reach out using the contact details alongside.",
     },
   },
   media: {
@@ -321,8 +320,8 @@ export const en = {
     },
     videos: {
       title: "Videos",
-      subtitle: "Latest from BJP Official Channel",
-      visitChannel: "Visit BJP YouTube Channel",
+      subtitle: "Latest from the official YouTube channel",
+      visitChannel: "Visit YouTube Channel",
     },
     news: {
       title: "In the News",

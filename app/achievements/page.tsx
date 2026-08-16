@@ -5,13 +5,13 @@ import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import StatsGrid from "@/components/StatsGrid";
 import AchievementCard from "@/components/AchievementCard";
-import { achievements, achievementCategories, achievementCategories_kn } from "@/data/achievements";
+import { achievements, achievementCategories } from "@/data/achievements";
 import { achievementStats } from "@/data/stats";
 import { img } from "@/data/images";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function AchievementsPage() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filtered =
@@ -40,7 +40,7 @@ export default function AchievementsPage() {
       </section>
 
       {/* Stats */}
-      <StatsGrid stats={achievementStats.map(s => ({ ...s, label: lang === 'kn' ? s.label_kn : s.label }))} variant="saffron" />
+      <StatsGrid stats={achievementStats} variant="saffron" />
 
       {/* Achievement Cards */}
       <section className="bg-white">
@@ -62,7 +62,7 @@ export default function AchievementsPage() {
                     : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                 }`}
               >
-                {lang === 'kn' ? (achievementCategories_kn[cat] || cat) : cat}
+                {cat}
               </button>
             ))}
           </div>
@@ -72,10 +72,10 @@ export default function AchievementsPage() {
             {filtered.map((achievement) => (
               <AchievementCard
                 key={achievement.id}
-                title={lang === 'kn' ? achievement.title_kn : achievement.title}
-                description={lang === 'kn' ? achievement.description_kn : achievement.description}
-                category={lang === 'kn' ? achievement.category_kn : achievement.category}
-                stats={lang === 'kn' ? achievement.stats_kn : achievement.stats}
+                title={achievement.title}
+                description={achievement.description}
+                category={achievement.category}
+                stats={achievement.stats}
               />
             ))}
           </div>

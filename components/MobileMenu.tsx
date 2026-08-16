@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, socialLinks } from "@/data/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import LanguageSwitch from "./LanguageSwitch";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -32,9 +32,11 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         {/* Header */}
         <div className="p-5 flex items-center justify-between border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <img
+            <Image
               src="/images/BJP-Logo-SVG_001.svg"
               alt="BJP"
+              width={32}
+              height={32}
               className="w-8 h-8 object-contain"
             />
             <div>
@@ -69,14 +71,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             );
           })}
         </nav>
-
-        {/* Language Switch */}
-        <div className="px-6 py-4 border-t border-gray-100">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-medium mb-2">
-            {t('common.language')}
-          </p>
-          <LanguageSwitch />
-        </div>
 
         {/* Social Links */}
         <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-gray-100">

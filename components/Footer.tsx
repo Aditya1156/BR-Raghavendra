@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { navLinks, socialLinks } from "@/data/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -17,9 +18,11 @@ export default function Footer() {
             {/* Column 1: About */}
             <div>
               <div className="flex items-center gap-3 mb-5">
-                <img
+                <Image
                   src="/images/BJP-Logo-SVG_001.svg"
                   alt="BJP"
+                  width={36}
+                  height={36}
                   className="w-9 h-9 object-contain"
                 />
                 <div>
