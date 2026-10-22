@@ -1,0 +1,55 @@
+name: Refresh social feeds
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # daily at 06:00 IST
+  workflow_dispatch: # allow a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-social
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Each feed runs independently so one failing API doesn't block the rest.
+      # A failed fetch exits without touching that feed's existing data.
+      - name: YouTube
+        run: npm run fetch:youtube
+        continue-on-error: true
+      - name: Facebook
+        run: npm run fetch:facebook
+        continue-on-error: true
+      - name: Instagram
+        run: npm run fetch:instagram
+        continue-on-error: true
+      - name: Twitter
+        run: npm run fetch:twitter
+        continue-on-error: true
+
+      - name: Commit updated feeds
+        run: |
+          git add data public/images public/videos
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh social feeds"
+          git push

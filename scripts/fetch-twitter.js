@@ -40,6 +40,7 @@ function fetchJSON(urlPath) {
     };
     const req = https.request(options, (res) => {
       let data = "";
+      res.setEncoding("utf8");
       res.on("data", (chunk) => (data += chunk));
       res.on("end", () => {
         try {
@@ -61,6 +62,11 @@ function downloadImage(url, filepath) {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         https.get(res.headers.location, handler).on("error", reject);
         return;
+      }
+      // Don't overwrite a good file with an error page
+      if (res.statusCode !== 200) {
+        res.resume();
+        return resolve(false);
       }
       const stream = fs.createWriteStream(filepath);
       res.pipe(stream);
@@ -205,6 +211,11 @@ async function main() {
     }
   } catch (e) {
     console.log("   Timeline fetch failed:", e.message);
+  }
+
+  if (tweets.length === 0) {
+    console.error("ERROR: no tweets fetched — keeping existing data/twitter-data.json");
+    process.exit(1);
   }
 
   // ── Build output ──

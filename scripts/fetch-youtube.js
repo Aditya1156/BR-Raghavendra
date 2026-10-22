@@ -33,6 +33,7 @@ function fetchHTML(url) {
           return fetchHTML(res.headers.location).then(resolve, reject);
         }
         let data = "";
+        res.setEncoding("utf8");
         res.on("data", (chunk) => (data += chunk));
         res.on("end", () => resolve(data));
       },
