@@ -36,17 +36,21 @@ export default function ConstituencyPage() {
         <div className="container-custom section-padding">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             {/* Constituency map */}
-            <div className="rounded-lg overflow-hidden aspect-[4/3] shadow-md">
-              <iframe
-                title={t('constituency.mapTitle')}
-                src="https://www.google.com/maps?q=Shivamogga,+Karnataka,+India&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
+            <a
+              href={img.constituencyMap}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow"
+            >
+              <img
+                src={img.constituencyMap}
+                alt={t('constituency.mapTitle')}
+                width={960}
+                height={1260}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-auto"
               />
-            </div>
+            </a>
 
             {/* Key Facts */}
             <div>

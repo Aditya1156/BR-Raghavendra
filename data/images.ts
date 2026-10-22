@@ -19,6 +19,7 @@ export const img = {
 
   // Constituency
   shimogaLandscape: "/images/gallery/7.jpg",
+  constituencyMap: "/images/constituency/shimoga-constituency-map.jpg",
 
   // Gallery (actual photos)
   gallery1: "/images/gallery/1.webp",

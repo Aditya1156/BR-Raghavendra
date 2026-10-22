@@ -50,7 +50,7 @@ export const assemblySegments: AssemblySegment[] = [
     description: "Home to the famous Jog Falls, Ikkeri Fort, and Keladi historical sites. Major tourist destination.",
   },
   {
-    name: "Hosanagara",
-    description: "Known for the Ramachandrapura Math and lush greenery of the Western Ghats.",
+    name: "Byndoor",
+    description: "A coastal segment in Udupi district, home to the Kollur Mookambika Temple and Maravanthe beach where the Western Ghats meet the Arabian Sea.",
   },
 ];
